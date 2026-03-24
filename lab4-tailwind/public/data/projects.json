@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "title": "Portföy Sitesi",
+    "description": "React ve Tailwind CSS ile geliştirilmiş kişisel portföy sitesi. Dark mode desteği ve duyarlı tasarım içerir.",
+    "tags": ["React", "TypeScript", "CSS"],
+    "githubUrl": "https://github.com/yunus/portfolio",
+    "liveUrl": "https://yunus.dev"
+  },
+  {
+    "id": 2,
+    "title": "Hava Durumu Uygulaması",
+    "description": "OpenWeather API kullanılarak şehir bazlı anlık ve 5 günlük hava durumu tahminleri sunan uygulama.",
+    "tags": ["JavaScript", "API", "CSS"],
+    "githubUrl": "https://github.com/yunus/weather-app"
+  },
+  {
+    "id": 3,
+    "title": "Görev Yöneticisi",
+    "description": "Yerel depolama destekli, sürükle-bırak özellikli görev takip uygulaması. Kategori ve öncelik filtreleme içerir.",
+    "tags": ["React", "TypeScript", "CSS"],
+    "githubUrl": "https://github.com/yunus/task-manager",
+    "liveUrl": "https://yunus-tasks.vercel.app"
+  },
+  {
+    "id": 4,
+    "title": "Blog REST API",
+    "description": "Node.js ve Express ile yazılmış, kullanıcı kimlik doğrulama ve CRUD işlemlerini destekleyen blog backend'i.",
+    "tags": ["Node.js", "JavaScript", "API"],
+    "githubUrl": "https://github.com/yunus/blog-api"
+  },
+  {
+    "id": 5,
+    "title": "E-Ticaret Arayüzü",
+    "description": "Ürün listeleme, filtreleme, sepet ve ödeme adımlarını kapsayan React tabanlı e-ticaret ön yüzü.",
+    "tags": ["React", "TypeScript", "HTML", "CSS"],
+    "githubUrl": "https://github.com/yunus/ecommerce-ui",
+    "liveUrl": "https://yunus-shop.vercel.app"
+  }
+]
