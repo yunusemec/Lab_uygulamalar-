@@ -1,8 +1,15 @@
 import Button from './components/Button'
 import Card from './components/Card'
 import Input from './components/Input'
+import type { Project } from './types/project'
 
-function Portfolio() {
+interface PortfolioProps {
+  projects: Project[]
+  loading: boolean
+  error: string | null
+}
+
+function Portfolio({ projects, loading, error }: PortfolioProps) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950">
 
@@ -42,7 +49,7 @@ function Portfolio() {
               Hakkımda
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-              Merhaba! Ben Yunus, yazılım mühendisliği öğrencisiyim. 
+              Merhaba! Ben Yunus, yazılım mühendisliği öğrencisiyim.
               Modern web teknolojileriyle kullanıcı dostu arayüzler oluşturuyorum.
             </p>
             <ul className="flex flex-wrap gap-2">
@@ -62,29 +69,31 @@ function Portfolio() {
           <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-10">
             Projelerim
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <Card variant="elevated" title="Proje 1">
-              <p className="text-sm mb-4">React ve TypeScript ile yapılmış web uygulaması.</p>
-              <ul className="flex flex-wrap gap-2">
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">React</li>
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">TypeScript</li>
-              </ul>
-            </Card>
-            <Card variant="elevated" title="Proje 2">
-              <p className="text-sm mb-4">Node.js ile yapılmış REST API projesi.</p>
-              <ul className="flex flex-wrap gap-2">
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">Node.js</li>
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">CSS</li>
-              </ul>
-            </Card>
-            <Card variant="elevated" title="Proje 3">
-              <p className="text-sm mb-4">OpenWeather API ile hava durumu uygulaması.</p>
-              <ul className="flex flex-wrap gap-2">
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">JavaScript</li>
-                <li className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">API</li>
-              </ul>
-            </Card>
-          </div>
+
+          {loading && (
+            <p className="text-center text-gray-500 dark:text-gray-400">Yükleniyor...</p>
+          )}
+
+          {error && (
+            <p className="text-center text-red-500">{error}</p>
+          )}
+
+          {!loading && !error && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {projects.map((project) => (
+                <Card key={project.id} variant="elevated" title={project.title}>
+                  <p className="text-sm mb-4">{project.description}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <li key={tag} className="bg-blue-800 text-white px-2 py-0.5 rounded-full text-xs">
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

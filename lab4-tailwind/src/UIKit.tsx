@@ -6,7 +6,7 @@ import Alert from './components/Alert'
 function UIKit() {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 p-8 space-y-12">
-      
+
       <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
         UI Kit
       </h1>
@@ -37,7 +37,7 @@ function UIKit() {
         <Input id="normal" label="Normal Input" placeholder="Bir şey yaz..." />
         <Input id="error" label="Hatalı Input" error="Bu alan zorunludur" />
         <Input id="help" label="Yardım Metinli" helpText="E-posta adresinizi girin" />
-        <Input id="disabled" label="Disabled" disabled value="Düzenlenemez" />
+        <Input id="disabled" label="Disabled" disabled value="Düzenlenemez" onChange={() => {}} />
       </section>
 
       {/* CARDS */}
@@ -46,15 +46,9 @@ function UIKit() {
           Cards
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card variant="elevated" title="Elevated Card">
-            Gölge ile yükseltilmiş kart.
-          </Card>
-          <Card variant="outlined" title="Outlined Card">
-            Kenarlıklı kart.
-          </Card>
-          <Card variant="filled" title="Filled Card">
-            Dolgulu arka plan.
-          </Card>
+          <Card variant="elevated" title="Elevated Card">Gölge ile yükseltilmiş kart.</Card>
+          <Card variant="outlined" title="Outlined Card">Kenarlıklı kart.</Card>
+          <Card variant="filled" title="Filled Card">Dolgulu arka plan.</Card>
         </div>
       </section>
 
@@ -63,16 +57,10 @@ function UIKit() {
         <h2 className="text-2xl font-semibold border-b pb-2 text-gray-800 dark:text-gray-200">
           Alerts
         </h2>
-        <Alert variant="info" title="Bilgi">
-          Bilgilendirme mesajı.
-        </Alert>
-        <Alert variant="success" title="Başarılı">
-          İşlem tamamlandı!
-        </Alert>
-        <Alert variant="warning" title="Uyarı">
-          Dikkat edilmesi gereken durum.
-        </Alert>
-        <Alert variant="error" title="Hata" dismissible onDismiss={() => alert("kapatıldı")}>
+        <Alert variant="info" title="Bilgi">Bilgilendirme mesajı.</Alert>
+        <Alert variant="success" title="Başarılı">İşlem tamamlandı!</Alert>
+        <Alert variant="warning" title="Uyarı">Dikkat edilmesi gereken durum.</Alert>
+        <Alert variant="error" title="Hata" dismissible onDismiss={() => alert('kapatıldı')}>
           Bir hata oluştu.
         </Alert>
       </section>

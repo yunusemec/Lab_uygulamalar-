@@ -1,19 +1,32 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import UIKit from './UIKit'
 import Portfolio from './Portfolio'
+import { fetchProjects } from './services/projectService'
+import type { Project } from './types/project'
+
+type Page = 'portfolio' | 'uikit'
 
 function App() {
-  const [dark, setDark] = useState(false)
-  const [page, setPage] = useState('portfolio')
+  const [dark, setDark] = useState<boolean>(false)
+  const [page, setPage] = useState<Page>('portfolio')
+  const [projects, setProjects] = useState<Project[]>([])
+  const [loading, setLoading] = useState<boolean>(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetchProjects()
+      .then(setProjects)
+      .catch((err: Error) => setError(err.message))
+      .finally(() => setLoading(false))
+  }, [])
 
   const toggleDark = () => {
-    setDark(!dark)
+    setDark((prev) => !prev)
     document.documentElement.classList.toggle('dark')
   }
 
   return (
     <div>
-      {/* Tema ve sayfa geçiş butonları */}
       <div className="fixed top-4 right-4 z-50 flex gap-2">
         <button
           onClick={() => setPage(page === 'portfolio' ? 'uikit' : 'portfolio')}
@@ -30,7 +43,11 @@ function App() {
         </button>
       </div>
 
-      {page === 'portfolio' ? <Portfolio /> : <UIKit />}
+      {page === 'portfolio' ? (
+        <Portfolio projects={projects} loading={loading} error={error} />
+      ) : (
+        <UIKit />
+      )}
     </div>
   )
 }
